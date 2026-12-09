@@ -2,7 +2,7 @@
 
 An end-to-end B2B sales analytics project that turns CRM records into revenue reporting and an actionable pipeline-review workflow using **Python, DuckDB, dbt, SQL, and Tableau**.
 
-**[Explore the Tableau dashboard](https://public.tableau.com:9443/views/RevenueIntelligenceDashboard_17967662023550/ExecutiveRevenueOverview?:showVizHome=no)** · **[Read the executive recommendations](reports/Executive_Recommendations_Formatted.pdf)**
+**[Explore the Tableau dashboards](https://public.tableau.com/views/RevenueIntelligenceDashboard_17967662023550/ExecutiveRevenueOverview)** · **[Read the executive recommendations](reports/Executive_Recommendations_Formatted.pdf)**
 
 ## Business questions
 
