@@ -1,0 +1,101 @@
+
+version: 2
+
+models:
+  - name: dim_products
+    description: Product dimension with one row per product.
+
+    columns:
+      - name: product
+        description: Unique natural key for each product.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sales_price
+        description: Reference selling price for the product.
+        data_tests:
+          - not_null
+  
+  - name: dim_accounts
+    description: Account dimension, one row per account.
+    columns:
+      - name: account
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_sales_reps
+    description: Sales representative dimension.
+    columns:
+      - name: sales_agent
+        data_tests:
+          - unique
+          - not_null
+  
+  - name: fact_opportunities
+    description: One row per CRM opportunity.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product
+
+      - name: sales_agent
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sales_reps')
+                field: sales_agent
+
+      - name: account
+        description: Null for opportunities without an identified account.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_accounts')
+                field: account
+  
+  - name: mart_rep_performance
+    description: One row per sales representative.
+
+    columns:
+      - name: sales_agent
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sales_reps')
+                field: sales_agent
+
+  - name: mart_opportunity_prioritization
+    description: One row per open sales opportunity.
+
+    columns:
+      - name: opportunity_id
+        description: Unique opportunity identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: estimated_value
+        data_tests:
+          - not_null
+
+      - name: smoothed_product_win_rate
+        data_tests:
+          - not_null
+
+      - name: value_weighted_priority
+        data_tests:
+          - not_null
+    
+

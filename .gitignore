@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+profiles.yml
+.user.yml
+*.pem
+*.key
+
+# Generated dbt files and logs
+target/
+dbt_packages/
+logs/
+
+# Rebuildable local databases and extracts
+*.duckdb
+*.duckdb.wal
+*.hyper
+
+# Unrelated dbt tutorial project
+/jaffle_shop/
+
+# Tableau recovery and temporary files
+*.twbr
+.~*
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/

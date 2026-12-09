@@ -1,0 +1,55 @@
+
+version: 2
+
+models:
+  - name: stg_sales_pipeline
+    description: Cleaned CRM opportunities, one row per opportunity.
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deal_stage
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Won
+                  - Lost
+                  - Engaging
+                  - Prospecting
+
+      - name: product
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('crm', 'products')
+                field: product
+
+  - name: stg_accounts
+    description: One row per account.
+    columns:
+      - name: account
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: One row per product.
+    columns:
+      - name: product
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_sales_teams
+    description: One row per sales representative.
+    columns:
+      - name: sales_agent
+        data_tests:
+          - unique
+          - not_null
+
+

@@ -1,0 +1,20 @@
+
+version: 2
+
+sources:
+  - name: crm
+    description: Raw Maven Analytics CRM sales data
+    schema: raw
+
+    tables:
+      - name: sales_pipeline
+        description: One row per sales opportunity
+
+      - name: accounts
+        description: One row per account
+
+      - name: products
+        description: One row per product
+
+      - name: sales_teams
+        description: One row per sales representative
